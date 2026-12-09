@@ -1,0 +1,22 @@
+{
+  "name": "chamoxu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plateforme privée de vente de contenu : catalogue, commandes, abonnements, messagerie, analytics.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed:demo": "node scripts/seed-demo.js",
+    "test": "node --test --test-concurrency=1 tests/"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6",
+    "ws": "^8.23.1"
+  }
+}
