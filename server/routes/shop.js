@@ -86,6 +86,11 @@ export function shopRoutes({ router, ctx }) {
   }));
 }
 
+/** Nom de fichier de téléchargement : accents repliés, caractères non sûrs remplacés (compatible tous navigateurs). */
+export function asciiName(name) {
+  return String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9._ -]/g, '_').slice(0, 120) || 'fichier';
+}
+
 /** Lien de téléchargement éphémère (hors /api : pas de CSRF, c'est un GET à jeton). */
 export function downloadRoute({ app, ctx }) {
   const { db, storage, commerce } = ctx;
@@ -106,7 +111,7 @@ export function downloadRoute({ app, ctx }) {
       }
       res.set({
         'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Type': c.source_mime,
-        'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(c.source_name)}`,
+        'Content-Disposition': `attachment; filename="${asciiName(c.source_name)}"`,
       });
       res.sendFile(storage.sourceFile(c.source_path), (err) => err && !res.headersSent && next(err));
     } catch (e) { next(e); }
